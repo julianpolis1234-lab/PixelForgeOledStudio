@@ -274,4 +274,19 @@ for (const id of ["fit", "bg"] as const)
   };
 input("invert").onchange = () => {
   save();
-  s.inver
+  s.invert = input("invert").checked;
+  render();
+};
+let adjusting = false;
+input("threshold").oninput = () => {
+  if (!adjusting) save();
+  adjusting = true;
+  s.threshold = +input("threshold").value;
+  render();
+};
+input("threshold").onchange = () => (adjusting = false);
+input("profile").onchange = () => {
+  save();
+  const h = +input("profile").value;
+  const marks = new Int8Array(W * h).fill(-1);
+  for (let row = 0; row < h;
