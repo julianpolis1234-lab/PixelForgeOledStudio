@@ -91,4 +91,22 @@ function history(from: State[], to: State[]) {
   if (from.length) {
     to.push(s);
     s = from.pop()!;
-    render()
+    render();
+  }
+}
+function size() {
+  scale =
+    zoom ||
+    Math.max(
+      1,
+      Math.floor(
+        Math.min((stage.clientWidth - 18) / W, (stage.clientHeight - 18) / s.h),
+      ),
+    );
+  art.style.width = W * scale + "px";
+  art.style.height = s.h * scale + "px";
+  art.style.margin =
+    scale * W > stage.clientWidth || scale * s.h > stage.clientHeight
+      ? "0"
+      : "auto";
+  el("zoom").textContent = scale + "×";
