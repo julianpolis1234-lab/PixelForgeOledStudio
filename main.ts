@@ -289,4 +289,21 @@ input("profile").onchange = () => {
   save();
   const h = +input("profile").value;
   const marks = new Int8Array(W * h).fill(-1);
-  for (let row = 0; row < h;
+  for (let row = 0; row < h; row++) {
+    const i = Math.floor((row * s.h) / h) * W;
+    marks.set(s.marks.slice(i, i + W), row * W);
+  }
+  s.h = h;
+  s.marks = marks;
+  zoom = 0;
+  render();
+};
+for (const tab of ["previewTab", "settingsTab"])
+  click(tab, () =>
+    document
+      .querySelector("aside")!
+      .classList.toggle("settings", tab === "settingsTab"),
+  );
+const msg = el("message");
+msg.textContent =
+  "Arrastra o pega una imagen · PNG
