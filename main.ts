@@ -323,4 +323,18 @@ async function load(f?: File) {
       src.close();
       throw Error();
     }
-  
+    save();
+    s = fresh(src, f.name, s.h);
+    render();
+    msg.textContent = "Imagen local · " + src.width + " × " + src.height;
+  } catch {
+    msg.textContent =
+      "Imagen no válida. Usa PNG, JPEG o WebP hasta 12 MB, 16 MP y 8192 px por lado.";
+  }
+}
+click("open", () => input("file").click());
+input("file").onchange = () => {
+  load(input("file").files?.[0]);
+  input("file").value = "";
+};
+document.ondragover = (
