@@ -28,4 +28,18 @@
       <div class="space">
         <div class="tools">
           <button id="pen" title="Lápiz (P)" aria-label="Lápiz">✎</button
-          ><button id="erase" title="Borrador (E)" aria-label="Bo
+          ><button id="erase" title="Borrador (E)" aria-label="Borrador">
+            ▱</button
+          ><button id="undo" aria-label="Deshacer">↶</button
+          ><button id="redo" aria-label="Rehacer">↷</button>
+        </div>
+        <div id="stage">
+          <canvas
+            id="art"
+            tabindex="0"
+            aria-label="Dibuja con flechas y espacio"
+          ></canvas>
+        </div>
+      </div>
+      <footer>
+        <button id="store">Guardar</button><butt
