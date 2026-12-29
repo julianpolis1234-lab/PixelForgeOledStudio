@@ -351,4 +351,20 @@ function download(blob: Blob, ext: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 click("png", () =>
-  n
+  native.toBlob((b) => {
+    if (b) download(b, "png");
+  }),
+);
+click("code", () => {
+  const hex = Array.from(
+    pack(bits, W),
+    (b) => "0x" + b.toString(16).padStart(2, "0"),
+  )
+    .join(", ")
+    .replace(/(.{96})/g, "$1\n");
+  download(
+    new Blob([
+      "#pragma once\n#include <Arduino.h>\nconst uint8_t imagen[] PROGMEM = {\n" +
+        hex +
+        "\n};\n// display.drawBitmap(0, 0, imagen, 128, " +
+      
