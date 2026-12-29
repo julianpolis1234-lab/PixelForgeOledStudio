@@ -392,4 +392,20 @@ function localProject(write: boolean) {
       store.put(record, "slot1");
       tx.oncomplete = () => {
         msg.textContent =
-          "Guardado en este navegador. Guardar de nuevo reemplaza es
+          "Guardado en este navegador. Guardar de nuevo reemplaza esta copia.";
+      };
+    } else {
+      const read = store.get("slot1");
+      read.onsuccess = () => {
+        if (!read.result) {
+          msg.textContent = "No hay copia guardada en este navegador.";
+          return;
+        }
+        save();
+        s = read.result;
+        if (read.result.src === "example") s.src = example;
+        render();
+        msg.textContent = "Copia local recuperada.";
+      };
+    }
+    
