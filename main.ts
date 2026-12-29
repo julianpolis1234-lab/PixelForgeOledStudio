@@ -126,4 +126,18 @@ function render() {
     const k =
       s.fit === "Encajar"
         ? Math.min(a, b)
-        : s.fit === "
+        : s.fit === "Rellenar"
+          ? Math.max(a, b)
+          : 1;
+    ctx.save();
+    ctx.translate(W / 2, s.h / 2);
+    ctx.rotate((s.angle * Math.PI) / 2);
+    ctx.imageSmoothingEnabled = k < 1;
+    ctx.drawImage(s.src, (-w * k) / 2, (-h * k) / 2, w * k, h * k);
+    ctx.restore();
+  }
+  bits = mono(ctx.getImageData(0, 0, W, s.h).data, s.threshold, s.invert);
+  s.marks.forEach((v, i) => {
+    if (v >= 0) bits[i] = v;
+  });
+  for (co
