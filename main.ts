@@ -37,4 +37,16 @@ function sample() {
       x,
       y,
       1,
-      x < 66 && x > 41 ? 1 : 2 
+      x < 66 && x > 41 ? 1 : 2 + Math.floor(3 + 3 * Math.cos(x * 0.8)),
+    );
+    for (let j = 48; j < 64; j++)
+      if ((x * 7 + j * j) % 19 < 3 || j === 48) g.fillRect(x, j, 1, 1);
+  }
+  for (const x of [4, 12, 21, 30, 99, 110, 119, 126]) {
+    const top = 18 + (x % 17);
+    g.fillStyle = "black";
+    g.fillRect(x - 5, top, 11, 38);
+    g.fillStyle = "white";
+    g.fillRect(x, top, 1, 54 - top);
+    for (let y = 0; y < 53 - top; y++) {
+      let 
