@@ -19,4 +19,22 @@ function sample() {
     g.fillRect((i * 47) % 128, (i * i * 7) % 32, 1, 1);
   for (let y = -14; y <= 14; y++) {
     const r = Math.floor(Math.sqrt(196 - y * y));
-    g.fillRect(83 - r, 22 + y, 2 * r +
+    g.fillRect(83 - r, 22 + y, 2 * r + 1, 1);
+  }
+  for (let x = 0; x < W; x++) {
+    const y = Math.round(
+      Math.min(
+        13 + Math.abs(x - 41) * 0.92,
+        24 + Math.abs(x - 16),
+        22 + Math.abs(x - 107) * 0.8,
+        30 + Math.abs(x - 66) * 0.75,
+      ) + Math.sin(x * 1.4),
+    );
+    g.fillStyle = "black";
+    g.fillRect(x, y, 1, 64);
+    g.fillStyle = "white";
+    g.fillRect(
+      x,
+      y,
+      1,
+      x < 66 && x > 41 ? 1 : 2 
