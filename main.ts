@@ -165,4 +165,20 @@ function paint() {
 }
 function tool(v: number) {
   ink = v;
-  el("pen").classList.toggle(
+  el("pen").classList.toggle("active", !!v);
+  el("erase").classList.toggle("active", !v);
+}
+let x = 0,
+  y = 0,
+  drag = -1;
+function dot(a: number, b: number) {
+  const i = b * W + a;
+  s.marks[i] = bits[i] = ink;
+}
+function stroke(e: PointerEvent, start = false) {
+  const r = art.getBoundingClientRect();
+  const a = Math.max(
+      0,
+      Math.min(127, Math.floor((e.clientX - r.left) / scale)),
+    ),
+    b = Math.max(0, Math.min(s.h - 1, Math
