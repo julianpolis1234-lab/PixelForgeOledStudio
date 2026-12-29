@@ -250,4 +250,28 @@ click("example", () => {
   render();
 });
 click("plus", () => {
-  zoom = M
+  zoom = Math.min(32, scale + 1);
+  size();
+});
+click("minus", () => {
+  zoom = Math.max(1, scale - 1);
+  size();
+});
+click("zoom", () => {
+  zoom = 0;
+  size();
+});
+click("rotate", () => {
+  save();
+  s.angle = (s.angle + 1) % 4;
+  render();
+});
+for (const id of ["fit", "bg"] as const)
+  input(id).onchange = () => {
+    save();
+    s[id] = input(id).value;
+    render();
+  };
+input("invert").onchange = () => {
+  save();
+  s.inver
