@@ -153,3 +153,16 @@ function render() {
 }
 function paint() {
   const img = ctx.createImageData(W, s.h);
+  bits.forEach((bit, i) => {
+    img.data.fill(bit * 255, i * 4, i * 4 + 3);
+    img.data[i * 4 + 3] = 255;
+  });
+  ctx.putImageData(img, 0, 0);
+  art.getContext("2d")!.putImageData(img, 0, 0);
+  input("undo").disabled = !past.length;
+  input("redo").disabled = !future.length;
+  el("info").textContent = bits.reduce((a, b) => a + b, 0) + " px activos";
+}
+function tool(v: number) {
+  ink = v;
+  el("pen").classList.toggle(
