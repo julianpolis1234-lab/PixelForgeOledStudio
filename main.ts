@@ -197,4 +197,21 @@ art.onpointerdown = (e) => {
   stroke(e, true);
 };
 art.onpointermove = (e) => {
- 
+  if (e.pointerId === drag) stroke(e);
+};
+art.onlostpointercapture = () => (drag = -1);
+art.onkeydown = (e) => {
+  if (e.key.startsWith("Arrow") || e.key === " ") {
+    e.preventDefault();
+    x = Math.max(
+      0,
+      Math.min(
+        127,
+        x + Number(e.key === "ArrowRight") - Number(e.key === "ArrowLeft"),
+      ),
+    );
+    y = Math.max(
+      0,
+      Math.min(
+        s.h - 1,
+        y + Number(e.key ==
