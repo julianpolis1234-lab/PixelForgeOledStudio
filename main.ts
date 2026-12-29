@@ -110,3 +110,20 @@ function size() {
       ? "0"
       : "auto";
   el("zoom").textContent = scale + "×";
+}
+new ResizeObserver(size).observe(stage);
+function render() {
+  native.width = W;
+  native.height = s.h;
+  art.width = W;
+  art.height = s.h;
+  ctx.fillStyle = s.bg;
+  ctx.fillRect(0, 0, W, s.h);
+  if (s.src) {
+    const { width: w, height: h } = s.src;
+    const a = (s.angle % 2 ? s.h : W) / w,
+      b = (s.angle % 2 ? W : s.h) / h;
+    const k =
+      s.fit === "Encajar"
+        ? Math.min(a, b)
+        : s.fit === "
