@@ -73,4 +73,22 @@ function fresh(
     angle: 0,
   };
 }
-type State = R
+type State = ReturnType<typeof fresh>;
+let s = fresh(example, "Sierra lunar"),
+  bits: Uint8Array,
+  zoom = 0,
+  scale = 1,
+  ink = 1;
+const past: State[] = [],
+  future: State[] = [];
+function save() {
+  past.push(s);
+  if (past.length > 30) past.shift();
+  future.length = 0;
+  s = { ...s, marks: s.marks.slice() };
+}
+function history(from: State[], to: State[]) {
+  if (from.length) {
+    to.push(s);
+    s = from.pop()!;
+    render()
