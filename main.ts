@@ -306,4 +306,21 @@ for (const tab of ["previewTab", "settingsTab"])
   );
 const msg = el("message");
 msg.textContent =
-  "Arrastra o pega una imagen · PNG
+  "Arrastra o pega una imagen · PNG, JPEG o WebP · P lápiz / E borrador";
+async function load(f?: File) {
+  if (!f) return;
+  try {
+    if (
+      !["image/png", "image/webp", "image/jpeg"].includes(f.type) ||
+      f.size > 12000000
+    )
+      throw Error();
+    const src = await createImageBitmap(f);
+    if (
+      src.width * src.height > 16000000 ||
+      Math.max(src.width, src.height) > 8192
+    ) {
+      src.close();
+      throw Error();
+    }
+  
