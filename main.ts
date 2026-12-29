@@ -140,4 +140,16 @@ function render() {
   s.marks.forEach((v, i) => {
     if (v >= 0) bits[i] = v;
   });
-  for (co
+  for (const key of ["threshold", "fit", "bg"] as const)
+    input(key).value = String(s[key]);
+  input("invert").checked = s.invert;
+  input("profile").value = String(s.h);
+  el("value").textContent = String(s.threshold);
+  el("name").textContent = s.name;
+  el("bytes").textContent =
+    "128 × " + s.h + " px  ·  " + bits.length / 8 + " bytes";
+  size();
+  paint();
+}
+function paint() {
+  const img = ctx.createImageData(W, s.h);
