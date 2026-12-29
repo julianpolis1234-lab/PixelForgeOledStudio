@@ -367,4 +367,20 @@ click("code", () => {
       "#pragma once\n#include <Arduino.h>\nconst uint8_t imagen[] PROGMEM = {\n" +
         hex +
         "\n};\n// display.drawBitmap(0, 0, imagen, 128, " +
-      
+        s.h +
+        ", 1);\n// display.display();\n",
+    ]),
+    "h",
+  );
+});
+tool(1);
+render();
+function localProject(write: boolean) {
+  const request = indexedDB.open("pixelforge", 1);
+  const fail = () => {
+    msg.textContent = "No se pudo acceder al almacenamiento local.";
+  };
+  request.onerror = fail;
+  request.onupgradeneeded = () => request.result.createObjectStore("projects");
+  request.onsuccess = () => {
+    
