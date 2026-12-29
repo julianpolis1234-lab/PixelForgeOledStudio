@@ -232,4 +232,22 @@ document.onkeydown = (e) => {
   } else if (!e.ctrlKey && e.key === "p") tool(1);
   else if (!e.ctrlKey && e.key === "e") tool(0);
 };
-function
+function click(id: string, fn: () => void) {
+  el(id).onclick = fn;
+}
+click("pen", () => tool(1));
+click("erase", () => tool(0));
+click("undo", () => history(past, future));
+click("redo", () => history(future, past));
+click("blank", () => {
+  save();
+  s = fresh(null, "Sin título", s.h);
+  render();
+});
+click("example", () => {
+  save();
+  s = fresh(example, "Sierra lunar", s.h);
+  render();
+});
+click("plus", () => {
+  zoom = M
