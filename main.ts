@@ -383,4 +383,13 @@ function localProject(write: boolean) {
   request.onerror = fail;
   request.onupgradeneeded = () => request.result.createObjectStore("projects");
   request.onsuccess = () => {
-    
+    const db = request.result;
+    const tx = db.transaction("projects", write ? "readwrite" : "readonly");
+    tx.onabort = fail;
+    const store = tx.objectStore("projects");
+    if (write) {
+      const record = { ...s, src: s.src === example ? "example" : s.src };
+      store.put(record, "slot1");
+      tx.oncomplete = () => {
+        msg.textContent =
+          "Guardado en este navegador. Guardar de nuevo reemplaza es
