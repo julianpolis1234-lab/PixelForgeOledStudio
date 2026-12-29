@@ -181,4 +181,20 @@ function stroke(e: PointerEvent, start = false) {
       0,
       Math.min(127, Math.floor((e.clientX - r.left) / scale)),
     ),
-    b = Math.max(0, Math.min(s.h - 1, Math
+    b = Math.max(0, Math.min(s.h - 1, Math.floor((e.clientY - r.top) / scale)));
+  const n = start ? 1 : Math.max(1, Math.abs(a - x), Math.abs(b - y));
+  for (let j = 1; j <= n; j++)
+    dot(Math.round(x + ((a - x) * j) / n), Math.round(y + ((b - y) * j) / n));
+  x = a;
+  y = b;
+  paint();
+}
+art.onpointerdown = (e) => {
+  if (!e.isPrimary) return;
+  save();
+  drag = e.pointerId;
+  art.setPointerCapture(drag);
+  stroke(e, true);
+};
+art.onpointermove = (e) => {
+ 
