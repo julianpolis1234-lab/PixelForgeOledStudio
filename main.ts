@@ -337,4 +337,18 @@ input("file").onchange = () => {
   load(input("file").files?.[0]);
   input("file").value = "";
 };
-document.ondragover = (
+document.ondragover = (e) => e.preventDefault();
+document.ondrop = (e) => {
+  e.preventDefault();
+  load(e.dataTransfer?.files[0]);
+};
+document.onpaste = (e) => load(e.clipboardData?.files[0]);
+function download(blob: Blob, ext: string) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "pixelforge." + ext;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+click("png", () =>
+  n
