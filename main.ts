@@ -408,4 +408,8 @@ function localProject(write: boolean) {
         msg.textContent = "Copia local recuperada.";
       };
     }
-    
+    db.close();
+  };
+}
+click("store", () => localProject(true));
+click("restore", () => localProject(false));
