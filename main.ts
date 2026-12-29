@@ -214,4 +214,22 @@ art.onkeydown = (e) => {
       0,
       Math.min(
         s.h - 1,
-        y + Number(e.key ==
+        y + Number(e.key === "ArrowDown") - Number(e.key === "ArrowUp"),
+      ),
+    );
+    if (e.key === " ") {
+      save();
+      dot(x, y);
+      paint();
+    }
+    el("info").textContent = "X " + x + " · Y " + y;
+  }
+};
+document.onkeydown = (e) => {
+  if (e.ctrlKey && e.key === "z") {
+    e.preventDefault();
+    el("undo").click();
+  } else if (!e.ctrlKey && e.key === "p") tool(1);
+  else if (!e.ctrlKey && e.key === "e") tool(0);
+};
+function
