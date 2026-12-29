@@ -49,4 +49,28 @@ function sample() {
     g.fillStyle = "white";
     g.fillRect(x, top, 1, 54 - top);
     for (let y = 0; y < 53 - top; y++) {
-      let 
+      let r = Math.floor(((y % 6) + y * 0.23) / 2);
+      g.fillRect(x - r, top + y, 2 * r + 1, 1);
+    }
+  }
+  return c;
+}
+const example = sample();
+function fresh(
+  src: HTMLCanvasElement | ImageBitmap | null,
+  name: string,
+  h = 64,
+) {
+  return {
+    src,
+    name,
+    h,
+    marks: new Int8Array(W * h).fill(-1),
+    threshold: 128,
+    invert: false,
+    bg: "black",
+    fit: "Encajar",
+    angle: 0,
+  };
+}
+type State = R
